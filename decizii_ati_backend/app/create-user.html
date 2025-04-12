@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="login.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creare Utilizator</title>
+  </head>
+  <body>
+    <div id="login-container">
+      <form id="create-user-form">
+        <div>
+          <label id="username-label" for="new-username">Username:</label>
+          <input id="new-username" type="text" required />
+        </div>
+        <div>
+          <label id="password-label" for="new-password">Password:</label>
+          <input id="new-password" type="password" required />
+        </div>
+        <div>
+          <label for="new-role">Rol:</label>
+          <select id="new-role">
+            <option value="medic">Medic</option>
+            <option value="asistenta">Asistentă</option>
+          </select>
+        </div>
+        <input type="submit" id="submit" value="Creează Utilizator" />
+        <p id="status" class="hints" style="opacity: 1;"></p>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("create-user-form");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const username = document.getElementById("new-username").value.trim();
+        const password = document.getElementById("new-password").value.trim();
+        const role = document.getElementById("new-role").value;
+        const status = document.getElementById("status");
+
+        let users = JSON.parse(localStorage.getItem("users") || "{}");
+
+        if (users[username]) {
+          status.textContent = "❌ Utilizatorul există deja.";
+          status.style.color = "red";
+          return;
+        }
+
+        users[username] = { password, role };
+        localStorage.setItem("users", JSON.stringify(users));
+
+        status.textContent = "✅ Utilizator creat cu succes!";
+        status.style.color = "lightgreen";
+
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

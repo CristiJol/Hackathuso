@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Saloane Spital</title>
+    <!-- Font Awesome pentru iconuri -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="salon.css">
+</head>
+<body>
+    <div id="dashboard-container">
+        <div id="left-sidebar">
+            <div class="salon-selector">
+                <button onclick="changeSalon(1)">Salon 1</button>
+                <button onclick="changeSalon(2)">Salon 2</button>
+                <button onclick="changeSalon(3)">Salon 3</button>
+            </div>
+        </div>
+        
+        <div id="middle-content">
+            <h2>Salon 1</h2>
+            <div class="salon">
+                <div class="left-side">
+                    <div class="pat libere">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="pat posibil_relocare">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="pat mediu_relocare">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="pat mediu_relocare">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="pat nu_relocabil">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                </div>
+                
+                <div class="corridor"></div>
+                
+                <div class="right-side">
+                    <div class="pat libere">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="pat posibil_relocare">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="pat mediu_relocare">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="pat nu_relocabil">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="salon.js"></script>
+</html>

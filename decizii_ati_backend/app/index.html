@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard ATI</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; max-width: 700px; margin: auto; }
+    h2 { margin-top: 2rem; }
+    input, select, button { margin: 0.5rem 0; padding: 0.5rem; width: 100%; }
+    .pacient { border: 1px solid #ccc; padding: 1rem; margin: 1rem 0; border-radius: 5px; }
+    .hidden { display: none; }
+    .btn { background: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h1>Aplicație ATI – Suport decizional</h1>
+
+  <div id="login">
+    <h2>Autentificare</h2>
+    <input type="text" id="username" placeholder="Utilizator" />
+    <input type="password" id="password" placeholder="Parolă" />
+    <button class="btn" onclick="login()">Autentificare</button>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <h2>Bine ai venit, <span id="utilizator_rol"></span></h2>
+
+    <h3>Adaugă pacient</h3>
+    <input id="nume" placeholder="Nume pacient" />
+    <input type="number" id="gcs" placeholder="Scor GCS" min="3" max="15" />
+    <select id="respirator">
+      <option value="">Respirator</option>
+      <option value="ventilat_instabil">Ventilat + Instabil</option>
+      <option value="spontan_oxigen_stabil">Spontan + Oxigen stabil</option>
+    </select>
+    <select id="cardiac">
+      <option value="">Cardiac</option>
+      <option value="instabil_vasopresoare">Instabil + vasopresoare</option>
+      <option value="fara_vasopresoare">Fără vasopresoare</option>
+    </select>
+    <select id="infectios">
+      <option value="">Infecțios</option>
+      <option value="contagios">Contagios</option>
+      <option value="controlat">Controlat</option>
+    </select>
+    <button class="btn" onclick="adaugaPacient()">Salvează</button>
+
+    <h3>Pacienți existenți</h3>
+    <div id="lista_pacienti"></div>
+  </div>
+
+  <script>
+    let rol = "";
+    const API = "http://127.0.0.1:8000";
+
+    async function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const res = await fetch(`${API}/login?username=${username}&password=${password}`, { method: "POST" });
+
+      if (res.ok) {
+        const data = await res.json();
+        rol = data.rol;
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        document.getElementById("utilizator_rol").innerText = `${username} (${rol})`;
+        incarcaPacienti();
+      } else {
+        alert("Autentificare eșuată");
+      }
+    }
+
+    async function adaugaPacient() {
+      const p = {
+        nume: document.getElementById("nume").value,
+        gcs: parseInt(document.getElementById("gcs").value),
+        respirator: document.getElementById("respirator").value,
+        cardiac: document.getElementById("cardiac").value,
+        infectios: document.getElementById("infectios").value,
+        nivel_relocare: "",
+        sugestie_asistenta: false
+      };
+      await fetch(`${API}/pacienti/adauga`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(p)
+      });
+      incarcaPacienti();
+    }
+
+    async function incarcaPacienti() {
+      const container = document.getElementById("lista_pacienti");
+      container.innerHTML = "";
+      const res = await fetch(`${API}/pacienti/`);
+      const pacienti = await res.json();
+
+      pacienti.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "pacient";
+        div.innerHTML = `
+          <strong>${p.nume}</strong><br/>
+          GCS: ${p.gcs} <br/>
+          Nivel relocare: ${p.nivel_relocare} <br/>
+          ${rol === 'medic' && p.nivel_relocare === "Relocabil" ? '<button class="btn">Realocă</button>' : ''}
+          ${rol === 'asistenta' && p.nivel_relocare === "Relocabil" ? '<button class="btn">Sugerează relocare</button>' : ''}
+        `;
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>

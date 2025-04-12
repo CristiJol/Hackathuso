@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <title>Dashboard Medic</title>
+    <!-- Legarea fișierului CSS extern -->
+    <link rel="stylesheet" href="dashboard-medic.css">
+    <!-- Font Awesome pentru iconițe -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stiluri suplimentare pentru câmpurile de input -->
+    <style>
+      .data-input {
+        background: transparent;
+        border: 1px solid #fff;
+        border-radius: 25px;
+        color: #fff;
+        padding: 8px;
+        margin-bottom: 10px;
+        outline: none;
+      }
+      select.data-input {
+        color: #000; /* textul dropdown-ului va fi negru */
+        background: transparent;
+        border: 1px solid #fff;
+        border-radius: 25px;
+        padding: 8px;
+        margin-bottom: 10px;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dashboard-container">
+      <!-- Left Sidebar -->
+      <div id="left-sidebar">
+        <h3>Meniu</h3>
+        <button>Home</button>
+        <button>Pacienți</button>
+        <button id="addPatientBtn">Adaugă pacient</button>
+        <button>Rapoarte</button>
+      </div>
+
+      <!-- Middle Content (saloane) -->
+      <div id="middle-content">
+        <h2>Saloane</h2>
+        <div id="salon-nav">
+          <button onclick="showSalon(1)">Salon 1</button>
+          <button onclick="showSalon(2)">Salon 2</button>
+          <button onclick="showSalon(3)">Salon 3</button>
+        </div>
+        <!-- Salon 1 -->
+        <div class="salon" id="salon1">
+          <div class="left-side">
+            <div class="pat libere" data-ward="1" data-bed="1"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="1" data-bed="2"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="1" data-bed="3"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="1" data-bed="4"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="1" data-bed="5"><i class="fa-solid fa-bed"></i></div>
+          </div>
+          <div class="middle-side">
+            <div class="corridor">Culoar</div>
+          </div>
+          <div class="right-side">
+            <div class="pat libere" data-ward="1" data-bed="6"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="1" data-bed="7"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="1" data-bed="8"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="1" data-bed="9"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="1" data-bed="10"><i class="fa-solid fa-bed"></i></div>
+          </div>
+        </div>
+        <!-- Salon 2 -->
+        <div class="salon" id="salon2" style="display: none;">
+          <div class="left-side">
+            <div class="pat libere" data-ward="2" data-bed="1"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="2" data-bed="2"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="2" data-bed="3"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="2" data-bed="4"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="2" data-bed="5"><i class="fa-solid fa-bed"></i></div>
+          </div>
+          <div class="middle-side">
+            <div class="corridor">Culoar</div>
+          </div>
+          <div class="right-side">
+            <div class="pat libere" data-ward="2" data-bed="6"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="2" data-bed="7"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="2" data-bed="8"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="2" data-bed="9"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="2" data-bed="10"><i class="fa-solid fa-bed"></i></div>
+          </div>
+        </div>
+        <!-- Salon 3 -->
+        <div class="salon" id="salon3" style="display: none;">
+          <div class="left-side">
+            <div class="pat libere" data-ward="3" data-bed="1"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="3" data-bed="2"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="3" data-bed="3"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="3" data-bed="4"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="3" data-bed="5"><i class="fa-solid fa-bed"></i></div>
+          </div>
+          <div class="middle-side">
+            <div class="corridor">Culoar</div>
+          </div>
+          <div class="right-side">
+            <div class="pat libere" data-ward="3" data-bed="6"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="3" data-bed="7"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="3" data-bed="8"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="3" data-bed="9"><i class="fa-solid fa-bed"></i></div>
+            <div class="pat libere" data-ward="3" data-bed="10"><i class="fa-solid fa-bed"></i></div>
+          </div>
+        </div>
+      </div>
+      <!-- Right Panel pentru detalii pacient -->
+      <div id="right-panel">
+        <h3>Detalii Pacient</h3>
+        <div id="patient-details">
+          <p>Selectează un pat ocupat pentru a vedea detaliile pacientului.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modalul pentru editare/adăugare pacient -->
+    <div id="editModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close" onclick="document.getElementById('editModal').style.display='none'">&times;</span>
+        <h2 id="modalTitle">Editare Date Pacient</h2>
+        <!-- Câmpuri principale -->
+        <label for="editPatientName">Nume:</label>
+        <input type="text" id="editPatientName" name="editPatientName" class="data-input"><br>
+
+        <label for="editPatientDOB">Data nașterii:</label>
+        <input type="text" id="editPatientDOB" name="editPatientDOB" placeholder="YYYY-MM-DD" class="data-input"><br>
+
+        <label for="editPatientSex">Sex:</label>
+        <select id="editPatientSex" class="data-input">
+          <option value="Masculin">Masculin</option>
+          <option value="Feminin">Feminin</option>
+        </select><br>
+
+        <label for="editPatientWeight">Greutate (kg):</label>
+        <input type="number" id="editPatientWeight" name="editPatientWeight" step="0.1" class="data-input"><br>
+
+        <!-- Dropdown-ul pentru paturile libere; vizibil doar în modul adăugare -->
+        <div id="freeBedsContainer" style="display: none;">
+          <label for="selectFreeBed">Selectează patul liber:</label>
+          <select id="selectFreeBed" class="data-input">
+            <!-- Opțiunile vor fi generate din JS -->
+          </select><br>
+        </div>
+
+        <!-- Secțiunea EKG -->
+        <button id="btnEKG" class="data-input">Preluare date EKG</button>
+        <div>
+          <p><strong>Puls:</strong> <span id="ekgPulse">-</span></p>
+          <p><strong>Spo2:</strong> <span id="ekgSpo2">-</span></p>
+          <p><strong>Tensiune Arterială:</strong> <span id="ekgBP">-</span></p>
+        </div>
+        <hr>
+
+        <!-- Glasgow Coma Scale -->
+        <h3>Glasgow Coma Scale</h3>
+        <div>
+          <p>Răspuns ocular:</p>
+          <label><input type="radio" name="glasgowEye" value="4" class="data-input">4</label>
+          <label><input type="radio" name="glasgowEye" value="3" class="data-input">3</label>
+          <label><input type="radio" name="glasgowEye" value="2" class="data-input">2</label>
+          <label><input type="radio" name="glasgowEye" value="1" class="data-input">1</label>
+        </div>
+        <div>
+          <p>Răspuns verbal:</p>
+          <label><input type="radio" name="glasgowVerbal" value="5" class="data-input">5</label>
+          <label><input type="radio" name="glasgowVerbal" value="4" class="data-input">4</label>
+          <label><input type="radio" name="glasgowVerbal" value="3" class="data-input">3</label>
+          <label><input type="radio" name="glasgowVerbal" value="2" class="data-input">2</label>
+          <label><input type="radio" name="glasgowVerbal" value="1" class="data-input">1</label>
+        </div>
+        <div>
+          <p>Răspuns motor:</p>
+          <label><input type="radio" name="glasgowMotor" value="6" class="data-input">6</label>
+          <label><input type="radio" name="glasgowMotor" value="5" class="data-input">5</label>
+          <label><input type="radio" name="glasgowMotor" value="4" class="data-input">4</label>
+          <label><input type="radio" name="glasgowMotor" value="3" class="data-input">3</label>
+          <label><input type="radio" name="glasgowMotor" value="2" class="data-input">2</label>
+          <label><input type="radio" name="glasgowMotor" value="1" class="data-input">1</label>
+        </div>
+        <hr>
+
+        <!-- Respirator -->
+        <h3>Respirator</h3>
+        <div>
+          <label><input type="radio" name="respirator" value="ventilat" class="data-input">Ventilat</label>
+          <label><input type="radio" name="respirator" value="spontan" class="data-input">Spontan</label>
+          <label><input type="radio" name="respirator" value="non_invaziv" class="data-input">Non Invaziv</label>
+        </div>
+        <div id="respiratorStabilityContainer" style="display: none;">
+          <p>Stabilitate:</p>
+          <label><input type="radio" name="respiratorStability" value="stabil" class="data-input">Stabil</label>
+          <label><input type="radio" name="respiratorStability" value="instabil" class="data-input">Instabil</label>
+        </div>
+        <hr>
+
+        <!-- Cardio -->
+        <h3>Cardio</h3>
+        <div>
+          <label><input type="radio" name="cardio" value="stabil" class="data-input">Stabil</label>
+          <label><input type="radio" name="cardio" value="fara_vasopresoare" class="data-input">Fără vasopresoare</label>
+          <label><input type="radio" name="cardio" value="instabil_cu_vasopresoare" class="data-input">Instabil și cu vasopresoare</label>
+          <label><input type="radio" name="cardio" value="instabil_fara_vasopresoare" class="data-input">Instabil fără vasopresoare</label>
+        </div>
+        <hr>
+
+        <!-- Infectios -->
+        <h3>Infectios</h3>
+        <div>
+          <label><input type="radio" name="infectios" value="nu" class="data-input">Nu</label>
+          <label><input type="radio" name="infectios" value="da" class="data-input">Da</label>
+          <label><input type="radio" name="infectios" value="suspect" class="data-input">Suspect</label>
+        </div>
+        <div id="infectiosTypeContainer" style="display: none;">
+          <p>Tip infecție:</p>
+          <label><input type="radio" name="infectiosType" value="contagios" class="data-input">Contagios</label>
+          <label><input type="radio" name="infectiosType" value="infectie_controlabila" class="data-input">Infecție controlabilă</label>
+          <label><input type="radio" name="infectiosType" value="extrem_contagios" class="data-input">Extrem contagios</label>
+        </div>
+        <br>
+        <button id="savePatientBtn" class="data-input">Salvează</button>
+      </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

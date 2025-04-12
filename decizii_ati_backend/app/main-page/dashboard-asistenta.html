@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Asistentă</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #fff6f0;
+      padding: 40px;
+    }
+    h1 {
+      color: #9c27b0;
+    }
+    .pacient {
+      background: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+    button {
+      background-color: #6f42c1;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bun venit, Asistentă!</h1>
+  <p>Aici poți vizualiza pacienții și sugera realocări.</p>
+
+  <div id="pacienti-lista"></div>
+
+  <script>
+    const pacienti = [
+      { nume: "Ion Popescu", afectiuni: 3 },
+      { nume: "Maria Ionescu", afectiuni: 1 },
+      { nume: "Elena Georgescu", afectiuni: 5 },
+    ];
+
+    function calculeazaNivel(afectiuni) {
+      return afectiuni > 3 ? "Poate necesita realocare" : "Stabil";
+    }
+
+    function afiseazaPacienti() {
+      const container = document.getElementById("pacienti-lista");
+      container.innerHTML = "";
+
+      pacienti.forEach((p, index) => {
+        const div = document.createElement("div");
+        div.className = "pacient";
+
+        div.innerHTML = `
+          <h3>${p.nume}</h3>
+          <p>Afectiuni: ${p.afectiuni}</p>
+          <p>Nivel: <strong>${calculeazaNivel(p.afectiuni)}</strong></p>
+          ${p.afectiuni > 3 ? '<button onclick="sugereaza()">Sugerează realocare</button>' : ''}
+        `;
+
+        container.appendChild(div);
+      });
+    }
+
+    function sugereaza() {
+      alert("S-a trimis o sugestie de realocare.");
+    }
+
+    afiseazaPacienti();
+  </script>
+</body>
+</html>
